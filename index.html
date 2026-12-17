@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lea Abboud 2026 journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:#557f86;--card:light-dark(#fbf7ef,#22262a);--ink:light-dark(#1d1a16,#f4efe6);--muted:light-dark(#4f483f,#cfc7bb);--line:light-dark(#e4dccd,#3a3f44);--soft:light-dark(#f1eadc,#2c3136);--accent:light-dark(#a63d26,#f08a6c);--ok:light-dark(#2f6b3a,#8fd19b);--warn:light-dark(#8a5a00,#f2c268);--ai:light-dark(#6a3fb5,#c5a8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sea);color:var(--ink);font:17px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card{background:var(--card);border-radius:14px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 10px 30px rgba(20,30,35,.22)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#scene{position:fixed;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+#scene::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(110% 80% at 10% 105%,rgba(240,214,214,.42),transparent 60%),radial-gradient(90% 60% at 95% -5%,rgba(240,214,206,.38),transparent 60%)}
+#loading{position:fixed;inset:0;display:grid;place-items:center;color:#fff;font-weight:600;font-size:18px;pointer-events:none}
+</style>
+<div id="scene" aria-hidden="true"></div>
+<div id="loading">Building the city…</div>
+
+<style>
+header{position:fixed;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;z-index:5}
+header>*{pointer-events:auto}
+.who{padding:12px 18px}
+.who h1{margin:0;font-size:22px;line-height:1.1;font-weight:800}
+.who p{margin:4px 0 0;color:var(--muted);font-size:15px}
+nav.isl{display:flex;gap:4px;padding:6px;flex-wrap:wrap;justify-content:flex-end}
+nav.isl button{border:0;background:none;padding:10px 14px;border-radius:10px;font-weight:600;font-size:15px;min-height:44px}
+nav.isl button[aria-current]{background:var(--soft)}
+nav.isl button:disabled{color:var(--muted);cursor:default}
+nav.isl small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+@media(max-width:700px){.who p{display:none}nav.isl{flex-wrap:nowrap}nav.isl small,nav.isl .t{display:none}nav.isl button{min-width:44px;padding:8px 12px}.who h1{font-size:19px}}
+</style>
+<header>
+  <div class="who card">
+    <h1>Lea Abboud 2026</h1>
+    <p>The city I built. Click any building.</p>
+  </div>
+  <nav class="isl card" aria-label="Islands">
+    <button aria-current="page" aria-label="Island 1, Proudest moments">1<span class="t"> · Proudest moments</span><small>Achievements & goals</small></button>
+    <button aria-label="Island 2, Flops and lessons">2<span class="t"> · Flops & lessons</span><small>What I learned</small></button>
+    <button aria-label="Island 3, Future">3<span class="t"> · Future</span><small>Next year</small></button>
+  </nav>
+</header>
+
+<style>
+#labels{position:fixed;inset:0;pointer-events:none;z-index:3}
+.lbl{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:var(--card);color:var(--ink);border-radius:10px;padding:6px 12px 7px 10px;display:flex;align-items:center;gap:8px;text-align:left;box-shadow:0 2px 0 rgba(0,0,0,.08),0 6px 16px rgba(20,30,35,.25);transition:opacity .25s,transform .08s;white-space:nowrap;min-height:44px}
+.lbl::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--card)}
+.lbl i{width:22px;height:22px;border-radius:7px;background:var(--accent);flex:none;display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px;font-weight:800}
+.lbl.seen i{background:var(--ok)}
+.lbl span{display:block;font-size:13px;color:var(--muted);line-height:1.2}
+.lbl b{display:block;font-size:15px;line-height:1.2}
+.lbl.dim{opacity:.6}
+#ptitle:focus{outline:none}
+.lbl.hot{outline:3px solid var(--accent)}
+.lbl:hover{transform:translateY(-2px)}
+.lbl{min-width:44px;justify-content:center;padding:9px;gap:0}.lbl div{display:none}.lbl i{width:26px;height:26px;font-size:13px}
+.lbl.full,.lbl.peek,.lbl:hover,.lbl:focus-visible{padding:6px 12px 7px 10px;gap:8px;z-index:2}.lbl.full div,.lbl.peek div,.lbl:hover div,.lbl:focus-visible div{display:block}
+</style>
+<div id="labels" role="navigation" aria-label="Buildings on the island"></div>
+
+<style>
+footer{position:fixed;left:16px;bottom:16px;display:flex;gap:8px;z-index:5;flex-wrap:wrap}
+footer button{border:0;padding:10px 16px;min-height:44px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+footer .count b{background:var(--accent);color:#fff;border-radius:7px;padding:1px 8px;font-size:14px}
+#tip{position:fixed;left:16px;bottom:76px;max-width:340px;padding:14px 18px;font-size:15px;z-index:5}
+#tip[hidden]{display:none}
+#tip p{margin:0 0 6px}#tip p:last-child{margin:0}
+</style>
+<footer>
+  <button class="card" id="helpBtn" aria-expanded="false" aria-controls="tip">How it works</button>
+  <button class="card" id="goalsBtn">My 2026 goals</button>
+  <button class="card count" id="tourBtn" aria-label="Start the tour"><b id="count">0/7</b> explored · Tour</button>
+</footer>
+<div id="tip" class="card" hidden>
+  <p><strong>Click a building</strong> or its label to zoom in and open its story.</p>
+  <p>Drag to move around, scroll or pinch to zoom.</p>
+  <p>Open <strong>My 2026 goals</strong> to see which buildings back each goal. Keyboard: Tab between labels, ← → to page through, Esc to close.</p>
+</div>
+
+<style>
+#panel{position:fixed;top:12px;right:12px;bottom:12px;width:min(460px,calc(100vw - 24px));z-index:6;display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s;visibility:hidden}
+#panel.open{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.ph{display:flex;align-items:center;gap:6px;padding:12px 12px 8px 16px}
+.ph .pager{display:flex;align-items:center;background:var(--soft);border-radius:10px;padding:2px}
+.ph button{border:0;background:none;min-height:40px;min-width:40px;padding:0 12px;border-radius:8px;font-weight:600;font-size:15px}
+.ph button:hover{background:var(--line)}
+.ph .n{font-size:14px;color:var(--muted);padding:0 6px}
+.ph .x{margin-left:auto;font-size:22px;line-height:1}
+#pbody{overflow-y:auto;padding:4px 24px 32px;flex:1}
+#pbody h2{font-size:32px;line-height:1.08;margin:6px 0 6px;font-weight:800}
+.meta{color:var(--muted);font-size:15px;margin:0 0 16px}
+.note{font-size:14px;line-height:1.5;color:var(--muted);margin:24px 0 0;padding-top:12px;border-top:1px solid var(--line)}.note b{color:var(--ink);font-weight:600}.note .bar{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:8px;max-width:220px;overflow:hidden}.note .bar span{display:block;height:100%;background:var(--ok)}
+.tag{border:0;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;line-height:1.5;min-height:26px;background:var(--tb);color:var(--tc)}.tag:hover{box-shadow:inset 0 0 0 1.5px var(--tc)}
+.g-bill{--tb:light-dark(#e3f1e5,#1f3a25);--tc:light-dark(#24562e,#a8dcb2)}.g-lead{--tb:light-dark(#e4ecfb,#1f2c4a);--tc:light-dark(#23408a,#aec4f5)}.g-grow{--tb:light-dark(#fdebd8,#43301b);--tc:light-dark(#8a4a12,#f4c89a)}.g-promo{--tb:light-dark(#fbe3dd,#47231c);--tc:light-dark(#8f2f1c,#f5b3a3)}.g-ai{--tb:light-dark(#ede4fb,#33254d);--tc:light-dark(#5b34a0,#cdb5f7)}.g-learn{--tb:light-dark(#fdf3cf,#3f3718);--tc:light-dark(#7a5a00,#f1d98a)}.g-hyg{--tb:light-dark(#e0f2f3,#1b3b3e);--tc:light-dark(#1f5f66,#9fd8dd)}.g-expert{--tb:light-dark(#fbe3ef,#45203a);--tc:light-dark(#8c2a5f,#f2b0d3)}
+.goal{border-left:5px solid var(--tc)!important}
+.stat{display:inline-block;margin:-6px 0 14px;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700}.stat.rb{background:light-dark(#e3f1e5,#1f3a25);color:light-dark(#24562e,#a8dcb2)}.stat.uc{background:light-dark(#fdebd8,#43301b);color:light-dark(#8a4a12,#f4c89a)}.lesson{margin-top:22px;padding:6px 16px 14px;border-radius:12px;background:light-dark(#fff6e0,#3a3222);border-left:4px solid light-dark(#d99a3b,#f2c268)}.lesson h3{margin-top:10px!important}.lesson p{margin:0}
+.banner{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:15px}
+.banner strong{font-size:24px;font-weight:800;white-space:nowrap}
+.banner .bar{height:8px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}
+.banner .bar span{display:block;height:100%;background:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.stats div{background:var(--soft);border-radius:12px;padding:12px}
+.stats b{display:block;font-size:22px;line-height:1.1;font-weight:800;margin-bottom:4px;color:var(--accent)}
+.stats span{display:block;font-size:14px;line-height:1.35}
+.intro{margin:0 0 18px}
+#pbody h3{font-size:19px;margin:22px 0 6px;font-weight:700}
+#pbody ul{margin:0;padding-left:20px}
+#pbody li{margin:4px 0}
+.proof{margin:4px 0 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}.proof img{display:block;width:100%;height:auto;border-radius:6px}.proof .zoom{border:0;padding:0;background:none;display:block;width:100%;cursor:zoom-in}#lb{position:fixed;inset:0;z-index:20;background:rgba(15,20,22,.82);display:grid;place-items:center;padding:24px;cursor:zoom-out}#lb[hidden]{display:none}#lb img{max-width:min(1400px,100%);max-height:100%;border-radius:10px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.proof figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.outc{background:var(--soft);border-radius:12px;padding:4px 16px 14px;margin-top:22px}
+.outc h3{margin-top:12px!important}
+blockquote{margin:12px 0 0;padding:12px 16px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 12px 12px 0}
+blockquote p{margin:0}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:14px;color:var(--muted)}
+.goals{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;min-height:36px}
+.chip:hover{border-color:var(--accent)}
+mark.tbd{background:none;color:inherit;border:2px dashed var(--warn);border-radius:6px;padding:0 4px;font-weight:600}
+.legend{font-size:14px;color:var(--muted);margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+.goal{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.goal.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.goal h4{margin:0 0 4px;font-size:17px;line-height:1.3}
+.goal p{margin:0 0 8px;font-size:15px;color:var(--muted)}
+.st{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.st.a{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.st.t{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+@media(max-width:700px){
+ #panel{top:auto;left:8px;right:8px;width:auto;bottom:8px;height:72vh;transform:translateY(calc(100% + 24px))}
+ #pbody{padding:4px 18px 28px}
+ #pbody h2{font-size:28px}
+ .stats b{font-size:19px}
+}
+</style>
+<aside id="panel" class="card" role="dialog" aria-modal="false" aria-labelledby="ptitle">
+  <div class="ph">
+    <div class="pager" id="pager">
+      <button id="prev" aria-label="Previous building">Previous</button>
+      <span class="n" id="pn">1 of 8</span>
+      <button id="next" aria-label="Next building">Next</button>
+    </div>
+    <button class="x" id="close" aria-label="Close panel">×</button>
+  </div>
+  <div id="pbody"></div>
+</aside>
+
+<div id="lb" hidden role="dialog" aria-label="Announcement email, full size"><img alt=""></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(()=>{
+/* ---------- CONTENT ---------- */
+const GOALS=[
+ {id:'bill',t:'Hit my billable target',s:'t',st:'On track',n:'74.6% YTD utilisation against a 75% goal, with two weeks to go.'},
+ {id:'lead',t:'Lead and deliver excellence as a trusted engagement leader',s:'a',st:'Achieved',n:'Engagement lead at EACEA; right hand to the Head of IT at Allianz.'},
+ {id:'grow',t:'Contribute to practice growth through pursuits and pre-sales',s:'a',st:'Achieved',n:'Three pursuits, the Innovation Lab pipeline and the NCEE Growth Squad.'},
+ {id:'promo',t:'Earn promotion to the next band this year',s:'a',st:'Achieved',n:'Promoted to Band 7.'},
+ {id:'ai',t:'Sharpen expertise in AI-driven design and master BoB',s:'t',st:'Partly met',n:'AI-driven design is strong across the year. BoB still to evidence.'},
+ {id:'learn',t:'Complete the Associate program and sustain a strong learning pace',s:'a',st:'Achieved',n:'Associate program completed, and 120 hours across 91 courses in 2026.'},
+ {id:'hyg',t:'Maintain consulting hygiene',s:'t',st:'On track',n:'100% timely claims all year; CV and JRS refreshed for H2, dashboard updating.'},
+ {id:'expert',t:'Show up as the go-to design expert across NCEE',s:'a',st:'Achieved',n:'AI Champion, trainer, workshop lead and community builder.'}
+];
+const BILL={pct:74.6,goal:75};
+const B=[
+{id:'b7',eye:'Landmark',name:'The B7 Tower',title:'Promotion to Band 7',meta:'Proudest moment · IBM Consulting · 2026',
+ intro:'I set out to earn the next band in 2026, and I did. The promotion recognises a year of client delivery, pre-sales and community work. Every other building on this island is a reason behind it.',
+ proof:['promotion.png','The announcement email: “Congratulations to our newly promoted Band 7 Practitioners”, listing Lea Abboud among five colleagues.','Source: email from Roger Arpagaus, “Celebrating Our Newly Promoted Colleagues in NCEE”'],
+ goals:['promo']},
+{id:'eacea',eye:'Client quarter',name:'EACEA',title:'Erasmus+ Innovation Track',meta:'Design & Engagement Lead · EACEA · May 2026 – present',bill:1,
+ stats:[['3','AI use cases designed, forming the client’s AI roadmap'],['12 weeks','Build cycle for each use case, with demos I led'],['Days → hours','Concept to clickable prototype with AI-assisted design']],
+ intro:'The Innovation Track brings AI into the digital processes behind Erasmus+ mobility, as part of the Erasmus Without Paper ecosystem. It serves IROs, who manage agreements in the EWP Dashboard, and students, who plan their mobility in the Student Portal. I joined as a team member and grew into the design and engagement lead.',
+ sec:[['Leading the track',['Own scope, design direction and deliverables','Became the team’s trusted contact for the track']],
+  ['AI use cases',['Designed the IIA Portfolio Agent, the Learning Agreement Agent and the Mobility Compass','Took each into a 12-week build and led the client demos']],
+  ['Designing with real users',['Facilitated Champions sessions with IROs to check the use cases with real users and win their support']],
+  ['AI-speed prototyping',['Made high-fidelity prototypes with AI-assisted design tools, cutting the time from concept to prototype from days to hours']],
+  ['Responsible AI',['AI content clearly marked, people make the final decisions, design aligned with the EU AI Act']],
+  ['Innovation Lab',['Set up the Lab to turn user pain points into a backlog of future AI opportunities, using tools like Process Studio']],
+  ['Ready for development',['Ran technical assessments covering user journeys, front-end and back-end requirements, and data needs']]],
+ out:['IBM is now seen as a partner for design and innovation, not only for development','Quick wins that meet the user needs and objectives agreed at the start','A clear AI roadmap that makes investment decisions easier','Enthusiasm for AI from the client, plus users on board before launch','An innovation backlog that opens the path to follow-on work','Less risk in delivery, because use cases go into development with fewer surprises'],
+ quotes:[['This has helped shift how the client sees IBM, from a development partner to a partner for design and innovation.','Garine Sipaan · Managing Consultant, Strategy & Transformation'],['You have become a true pillar of the team.','Mihaela Raluca Cruciu · Project Manager'],['Your role in sprint demos and client presentations is a very positive example of client-facing ownership that goes well beyond design.','Cosmin Dume-Fitor · Data & AI Engineer / Architect'],['Your designs are thoughtful and creative, with strong attention to detail.','Bella Bajanescu · Application Developer']],
+ goals:['lead','ai','grow','expert','bill']},
+{id:'allianz',eye:'Client quarter',name:'Allianz Technology',title:'Allianz Technology',meta:'Business and Strategy Consultant · Office of the Head of IT · Sep 2025 – Apr 2026',bill:1,
+ stats:[['€14M','Financial Fitness: savings secured for 2026'],['2','Action plans: management get-together and engagement survey'],['3','Projects managed in line with business priorities']],
+ intro:'I worked alongside the Head of IT to make sure his vision, messages and priorities were clearly expressed and reached the Board and the management team. Together, we put Allianz Technology’s new IT strategy into practice.',
+ sec:[['Financial Fitness',['Led the Financial Fitness exercise as project manager','Aligned regularly with the Head of IT and the management team, reaching €14M in savings for 2026, backed by a financial action plan']],
+  ['Management get-together',['Designed and facilitated the management workshops','Built the action plan to follow up on every decision made there']],
+  ['Engagement survey',['Built the full follow-up action plan to improve employee satisfaction in 2026']],
+  ['Executive storytelling & communication',['Made executive presentations on strategic progress and future direction','Turned requests from the Head of IT and the management team into practical solutions','Gave clear, transparent updates across Allianz and improved the communication resources']]],
+ quotes:[['We received very positive feedback from the client on the quality and impact of your delivery.','Patrick Taymans · Associate Partner'],['The feedback we received — from Allianz both CIOs — has been consistently exceptional.','Lise Naud Rabiller · Associate Partner']],
+ goals:['lead','bill','expert','promo']},
+{id:'harbour',eye:'Harbour',name:'Pursuits',title:'Pursuits & pre-sales',meta:'Pre-sales · NCEE · 2026',
+ stats:[['3','Pursuits supported this year'],['2','RFP responses: P&V and Allianz'],['1','Sales storyline and decks for Belfius']],
+ intro:'Growing the practice means helping win the next engagement. Alongside client delivery, I contributed to the P&V and Allianz RFP responses, and built the sales storylines and pitch decks for Belfius, working closely with Associate Partners and sales. I also joined the NCEE Growth Squad, working out how to grow the Product & Experience Transformation practice.',
+ goals:['grow']},
+{id:'ai',eye:'Workshop',name:'The AI Workshop',title:'AI evangelist',meta:'NCEE AI Champion · S&T Belgium · 2026',
+ stats:[['NCEE','AI Champion across the region'],['8','Colleagues reached through hands-on AI workshops'],['5+','AI tools brought into the team’s daily work']],
+ intro:'I want AI to be part of how we design, not a side experiment. So I shared what I learned, showed it in practice and helped colleagues try it themselves.',
+ sec:[['NCEE AI Champion',['Gave a session on the latest updates in AI and design','Ran rapid prototyping with AI-assisted research']],
+  ['AI in the team’s daily work',['Promoted ICA, AI for testing, AI to detect discrepancies, and Claude for design work']],
+  ['S&T Belgium huddle',['Shared the latest AI knowledge with the team','Introduced vibe coding: going from idea to working prototype with AI','Led hands-on AI workshops so colleagues could try the tools themselves']]],
+ goals:['ai','expert']},
+{id:'library',eye:'Library & Academy',name:'Growing as a consultant',title:'Growing as a consultant',meta:'Design craft & learning · 2026',
+ stats:[['120 h','Training completed in 2026, across 91 courses'],['3','Classroom programmes: IxL, Lead With Impact, Client Presentations'],['14 h','Insurance Jumpstart certification']],
+ intro:'Through a full delivery year, I kept growing as a consultant across design, strategy and engagement leadership: learning new skills, from industry knowledge to AI and design, and turning what I learned into methods and trainings others can use.',
+ sec:[['Learning new skills',['AI & designing for AI: Anthropic Academy (AI Fluency, Claude 101), IBM Consulting Advantage Mastery Path for Designers, the Generative & Agentic AI learning plan, and courses on AI experience design, conversational design and AI ethics','Leadership & consulting: Lead With Impact and Associates Client Presentations classrooms, plus courses on influence, feedback and storytelling','Design craft: Enterprise Design Thinking Practitioner, IBM Garage Skills Academy and Figma Foundations & Library Hygiene','Industry & delivery: Insurance Jumpstart, exploring AI-driven underwriting and claims automation, and PM Basics on scope and risk management','Associate program: completed']],
+  ['Intelligent Experiences Lab',['Did the two-day IxL workshop for Puratos: taking a real Puratos business challenge to an AI-first vision and a working prototype, with AI-infused workflows on a live challenge','Turned what I learned into a framework','Presented it to colleagues as a shared basis for practice growth','Applying it in the Erasmus+ Innovation Lab']],
+  ['Sharing the craft',['Gave an accessibility training for associates','Gave an IxL overview to S&T Belgium to promote the framework and inspire colleagues']]],
+ goals:['learn','expert','grow']},
+{id:'square',eye:'The Square',name:'Community & hygiene',title:'IBM community & consulting hygiene',meta:'Community builder · IBM Belgium · 2026',
+ stats:[['100%','Timely claims in both H1 and H2'],['3','S&T afterworks organised to build team spirit']],
+ intro:'Being a good consultant isn’t only about client delivery. It’s also about being someone the team can count on, and helping make IBM Belgium a place people enjoy being part of. For IBM BeLux’s 90th anniversary, I also led the poster campaign and ran a townhall Kahoot for about 200 colleagues. To build team spirit, I organise regular S&T afterworks.',
+ sec:[
+  ['Consulting hygiene',['100% timely claims all year (H1 and H2)','CV kept up to date: 96% in H1, fully refreshed again before year-end','Job Role & Skills proficiency met in H1, assessment completed again for H2 (status updating)']]],
+ goals:['hyg']}
+];
+const B2=[
+{id:'stage',isl:2,eye:'Rebuilt',name:'The Stage',title:'Finding my voice with the client',meta:'EACEA · 2026',status:'Rebuilt',
+ sec:[['What happened',['Presenting to the client was stressful at first, especially when I wasn’t fully confident in what we were delivering.']],
+  ['What I did',['I went deep into the topics until I really knew them. My confidence grew with my knowledge, and it shows.']],
+  ['The result',['My Associate Partner gave me good feedback on it. The client now engages more, asks more questions and thanks me after sessions.']]],
+ lesson:'For me, confidence comes from mastering the content. When I prepare the substance, the delivery follows.',
+ goals:['lead','expert']},
+{id:'townhall',isl:2,eye:'Rebuilt',name:'The Town Hall',title:'Clear roles from day one',meta:'EACEA · 2026',status:'Rebuilt',
+ sec:[['What happened',['We had no project manager at first, so I took on that work without anyone asking, and it quietly became expected of me. When a PM joined, nobody was sure who did what, and the expectations stayed on me.']],
+  ['What I did',['First I aligned with my manager on what was expected of me. Then I agreed with the new PM how we would work together.']],
+  ['The result',['The collaboration runs smoothly now.']]],
+ lesson:'Set up proper onboarding and a clear roles and responsibilities chart at the start, and revisit it whenever the team changes.',
+ goals:['lead']},
+{id:'workshop2',isl:2,eye:'Rebuilt',name:'The Workshop',title:'Leading with AI, not with dev',meta:'EACEA · Innovation Track · 2026',status:'Rebuilt',
+ sec:[['What happened',['The first use case was mostly about development and making things work. But the Innovation Track’s real value is transformation: showing more AI and less traditional dev.']],
+  ['What I did',['I ran one final session with no development at all, showing everything AI could do without the time pressure of building it.','For the next use case, I encouraged the team from day one to bring new ideas, stop thinking in traditional ways, and act as the AI experts who see AI everywhere.']],
+  ['The result',['The new use case is packed with new AI capabilities. We are now truly the innovation team we were introduced as, and we go beyond it: AI sits at the centre of the value we bring.']]],
+ lesson:'Set the innovation ambition at kick-off, and protect time for ideas before delivery constraints take over.',
+ goals:['ai','grow']},
+{id:'mill',isl:2,eye:'Rebuilt',name:'The Mill',title:'From doing it by hand to working with agents',meta:'Ways of working · 2026',status:'Rebuilt',
+ sec:[['What happened',['I started the year still doing a lot by hand. For example, I built a whole workshop manually.']],
+  ['What I did',['I pushed myself to work with AI agents, and they now handle a big part of my work.']],
+  ['The result',['I’m more efficient and can deliver much more.']]],
+ lesson:'Invest in automation early instead of waiting for a crunch to force it.',
+ goals:['ai']},
+{id:'billboard',isl:2,eye:'Under construction',name:'The Billboard',title:'Being seen across NCEE',meta:'NCEE · continues on Island 3',status:'Under construction',
+ sec:[['What happened',['I delivered a lot in 2026, but I wasn’t present enough in NCEE presentations. Too few people know what I do and what I can deliver.']],
+  ['What I’ll do',['Show my face more, present my work in NCEE forums, and become the go-to person for AI and design.']]],
+ lesson:'Good work doesn’t speak for itself. Visibility is part of the job.',
+ goals:['expert']}
+];
+const B3=[
+{id:'future',isl:3,eye:'2027',name:'Foundations for 2027',title:'The future: laying the foundations',meta:'2027 · To be built next year',status:'Under construction',
+ intro:'This island is bare ground on purpose. The foundations are poured, and in 2027 I will build on them, one goal at a time.',
+ goals:[]}
+];
+const ALL=()=>[...B,...B2,...B3];
+const gName=id=>GOALS.find(g=>g.id===id).t;
+const SHORT={bill:'Billable target',lead:'Engagement leader',grow:'Practice growth',promo:'Promotion',ai:'AI design',learn:'Learning pace',hyg:'Consulting hygiene',expert:'Go-to design expert'};const gShort=id=>SHORT[id]||gName(id);
+
+/* ---------- UI ---------- */
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<mark class="tbd" title="To fill in">$1</mark>');
+let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('lea26seen')||'[]'))}catch(e){}
+const saveSeen=()=>{try{localStorage.setItem('lea26seen',JSON.stringify([...seen]))}catch(e){}};
+const panel=$('panel'),pbody=$('pbody');
+let cur=-1,mode=null;
+let ISL=1;const CEN={1:[0,0],2:[78,0],3:[142,0]};const SUB={1:'The city I built. Click any building.',2:'Flops & lessons. Rebuilt, with hope.',3:'The future. Foundations for 2027.'};
+const LIST=()=>ISL===3?B3:ISL===2?B2:B;
+function switchIsland(n,home){ISL=n;document.querySelectorAll('nav.isl button').forEach((bt,i)=>i+1===n?bt.setAttribute('aria-current','page'):bt.removeAttribute('aria-current'));document.querySelector('.who p').textContent=SUB[n];updCount();try{window.__isl&&window.__isl(n,home)}catch(err){}}
+function openId(id){const b=ALL().find(x=>x.id===id);if(!b)return;if((b.isl||1)!==ISL)switchIsland(b.isl||1,false);openB(LIST().indexOf(b))}
+
+function billBanner(){return `<p class="note"><b>Utilisation ${BILL.pct}% YTD · goal ${BILL.goal}%.</b> Fully billable across Allianz and EACEA, at 99.5% of target with two weeks to go.<span class="bar"><span style="width:${BILL.pct/BILL.goal*100}%"></span></span></p>`}
+function renderB(b){
+ return `<h2 id="ptitle" tabindex="-1">${fmt(b.title)}</h2><p class="meta">${fmt(b.meta)}</p>`+
+ (b.status?`<p class="stat ${b.status==='Rebuilt'?'rb':'uc'}">${esc(b.status)}</p>`:'')+
+ (b.stats?`<div class="stats" style="grid-template-columns:repeat(${b.stats.length},minmax(0,1fr))">${b.stats.map(([n,l])=>`<div><b>${fmt(n)}</b><span>${fmt(l)}</span></div>`).join('')}</div>`:'')+
+ (b.intro?`<p class="intro">${fmt(b.intro)}</p>`:'')+
+ (b.proof?`<figure class="proof"><button class="zoom" aria-label="Open the announcement email full size"><img src="${esc(b.proof[0])}" alt="${esc(b.proof[1])}"></button><figcaption>${esc(b.proof[2])} · click to enlarge</figcaption></figure>`:'')+
+ (b.sec||[]).map(([h,l])=>`<h3>${fmt(h)}</h3><ul>${l.map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`).join('')+
+ (b.lesson?`<div class="lesson"><h3>Lesson learned</h3><p>${fmt(b.lesson)}</p></div>`:'')+
+ (b.out?`<div class="outc"><h3>Business outcomes</h3><ul>${b.out.map(x=>`<li>${fmt(x)}</li>`).join('')}</ul></div>`:'')+
+ (b.quotes?`<h3>What people said</h3>${b.quotes.map(([q,w])=>`<blockquote><p>“${fmt(q)}”</p><cite>${fmt(w)}</cite></blockquote>`).join('')}`:'')+
+ (b.goals.length?`<h3>Goals this supports</h3><div class="goals">${b.goals.map(g=>`<button class="tag g-${g}" data-goal="${g}" title="${esc(gName(g))}" aria-label="Goal: ${esc(gName(g))}">${esc(gShort(g))}</button>`).join('')}</div>`:'')+
+ (b.bill?billBanner():'');
+}
+function renderGoals(active){
+ return `<h2 id="ptitle" tabindex="-1">My 2026 goals</h2><p class="meta">Each goal and the buildings that back it. Hover or focus a goal to light up its buildings.</p>`+
+ GOALS.map(g=>{const bs=ALL().filter(b=>b.goals.includes(g.id));return `<div class="goal g-${g.id}${g.id===active?' on':''}" data-g="${g.id}" tabindex="0"><span class="st ${g.s}">${esc(g.st)}</span><h4>${esc(g.t)}</h4><p>${esc(g.n)}</p><div class="goals">${bs.map(b=>`<button class="chip" data-b="${b.id}">${esc(b.name)}${b.isl===2?' · lesson':''}</button>`).join('')}</div></div>`}).join('');
+}
+function openB(i,fly=true){
+ const L=LIST();cur=(i+L.length)%L.length;mode='b';const b=L[cur];
+ pbody.innerHTML=renderB(b);pbody.scrollTop=0;
+ $('pager').style.visibility='visible';$('pn').textContent=`${cur+1} of ${L.length}`;
+ panel.classList.add('open');seen.add(b.id);saveSeen();updCount();setHi([b.id]);
+ if(fly)flyTo(b.id);
+ try{walkTo(b.id)}catch(e){}
+ $('ptitle').focus({preventScroll:true});
+}
+function openGoals(active){
+ mode='g';cur=-1;pbody.innerHTML=renderGoals(active);pbody.scrollTop=0;
+ $('pager').style.visibility='hidden';panel.classList.add('open');
+ setHi(active?B.filter(b=>b.goals.includes(active)).map(b=>b.id):[]);
+ flyHome();
+ if(active){const el=pbody.querySelector(`[data-g="${active}"]`);el&&el.scrollIntoView({block:'center'})}
+ $('ptitle').focus({preventScroll:true});
+}
+function closeP(){panel.classList.remove('open');mode=null;cur=-1;setHi([]);flyHome()}
+$('close').onclick=closeP;$('prev').onclick=()=>openB(cur-1);$('next').onclick=()=>openB(cur+1);
+$('goalsBtn').onclick=()=>openGoals();
+$('tourBtn').onclick=()=>{const i=LIST().findIndex(b=>!seen.has(b.id));openB(i<0?0:i)};
+document.querySelectorAll('nav.isl button').forEach((bt,i)=>{if(i<3)bt.onclick=()=>{closeP();switchIsland(i+1,true);flyHome()}});
+$('helpBtn').onclick=e=>{const t=$('tip');t.hidden=!t.hidden;e.currentTarget.setAttribute('aria-expanded',!t.hidden)};
+pbody.addEventListener('click',e=>{const z=e.target.closest('.zoom');if(z){const lb=$('lb'),im=z.querySelector('img');lb.firstChild.src=im.src;lb.firstChild.alt=im.alt;lb.hidden=false;return}const g=e.target.closest('[data-goal]');if(g)return openGoals(g.dataset.goal);const b=e.target.closest('[data-b]');if(b)openId(b.dataset.b)});
+const goalHover=e=>{const g=e.target.closest&&e.target.closest('.goal');if(mode==='g'&&g){pbody.querySelectorAll('.goal').forEach(x=>x.classList.toggle('on',x===g));setHi(B.filter(b=>b.goals.includes(g.dataset.g)).map(b=>b.id))}};
+pbody.addEventListener('mouseover',goalHover);pbody.addEventListener('focusin',goalHover);
+$('lb').onclick=()=>$('lb').hidden=true;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lb').hidden){$('lb').hidden=true;return}if(e.key==='Escape'&&mode)closeP();if(mode==='b'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){if(e.key==='ArrowRight')openB(cur+1);if(e.key==='ArrowLeft')openB(cur-1)}});
+function updCount(){const L=LIST();$('count').textContent=`${L.filter(b=>seen.has(b.id)).length}/${L.length}`;document.querySelectorAll('.lbl').forEach(l=>l.classList.toggle('seen',seen.has(l.dataset.id)))}
+
+/* labels */
+const labels={};
+[B,B2,B3].forEach(LL=>LL.forEach((b,i)=>{const el=document.createElement('button');el.className='lbl';el.dataset.id=b.id;el.innerHTML=`<i>${i+1}</i><div><span>${esc(b.eye)}</span><b>${esc(b.name)}</b></div>`;el.setAttribute('aria-label',`${b.eye}: ${b.name}`);el.onclick=()=>openId(b.id);$('labels').appendChild(el);labels[b.id]=el}));
+updCount();
+
+/* ---------- 3D ---------- */
+if(!window.THREE){$('loading').textContent='The 3D city needs a newer browser. Use the labels and goals to read the content.';return}
+const W=()=>innerWidth,H=()=>innerHeight;
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+$('scene').appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const SEA=0x557f86;scene.background=new THREE.Color(SEA);scene.fog=new THREE.Fog(0xdcc4c2,160,400);
+const cam=new THREE.OrthographicCamera(-1,1,1,-1,-400,800);
+const VIEW=62;
+const ctl=new THREE.OrbitControls(cam,renderer.domElement);
+cam.position.set(60,58,60);ctl.target.set(0,0,0);
+ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.screenSpacePanning=true;
+ctl.minZoom=.7;ctl.maxZoom=4.5;ctl.minPolarAngle=.6;ctl.maxPolarAngle=1.1;
+ctl.minAzimuthAngle=.15;ctl.maxAzimuthAngle=1.45;ctl.rotateSpeed=.5;
+let offX=0,offY=0;
+function size(){const w=W(),h=H(),a=w/h,v=a<1.2?Math.max(VIEW,52/a):VIEW;cam.left=-v*a/2;cam.right=v*a/2;cam.top=v/2;cam.bottom=-v/2;renderer.setSize(w,h);applyOff()}
+function applyOff(){const w=W(),h=H();cam.setViewOffset(w,h,offX,offY,w,h);cam.updateProjectionMatrix()}
+addEventListener('resize',()=>{size();Object.values(labels).forEach(l=>l._w=0)});
+
+scene.add(new THREE.HemisphereLight(0xf4e0dc,0x6a8a90,.66));
+const sun=new THREE.DirectionalLight(0xffe2d4,.68);sun.position.set(10,48,-38);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:1,far:200});sun.shadow.bias=-.0006;
+scene.add(sun);scene.add(sun.target);
+
+const mc={};const M=c=>mc[c]||(mc[c]=new THREE.MeshLambertMaterial({color:c}));
+const sh=m=>{m.castShadow=true;m.receiveShadow=true;return m};
+function box(w,h,d,mat,x,y,z,p){const m=sh(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),typeof mat==='number'?M(mat):mat));m.position.set(x,y+h/2,z);p.add(m);return m}
+function cyl(rt,rb,h,mat,x,y,z,p,seg=10){const m=sh(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),typeof mat==='number'?M(mat):mat));m.position.set(x,y+h/2,z);p.add(m);return m}
+function hip(w,d,h,c,x,y,z,p){const g=new THREE.ConeGeometry(1,h,4);g.rotateY(Math.PI/4);const m=sh(new THREE.Mesh(g,M(c)));m.scale.set(w/Math.SQRT2,1,d/Math.SQRT2);m.position.set(x,y+h/2,z);p.add(m);return m}
+function prism(w,h,d,c,x,y,z,p,rotY=0){const s=new THREE.Shape();s.moveTo(-w/2,0);s.lineTo(w/2,0);s.lineTo(0,h);s.lineTo(-w/2,0);const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false});g.translate(0,0,-d/2);const m=sh(new THREE.Mesh(g,M(c)));m.position.set(x,y,z);m.rotation.y=rotY;p.add(m);return m}
+
+/* facade textures */
+const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+function facade(fw,fh,o){
+ const px=48,cw=Math.max(64,Math.round(fw*px)),ch=Math.max(64,Math.round(fh*px));
+ const c=document.createElement('canvas');c.width=cw;c.height=ch;const g=c.getContext('2d');
+ g.fillStyle=o.wall;g.fillRect(0,0,cw,ch);
+ if(o.brick){g.fillStyle='rgba(0,0,0,.06)';for(let y=0;y<ch;y+=6)g.fillRect(0,y,cw,1)}
+ const rows=o.rows||Math.max(1,Math.round(fh/(o.fl||2.2))),cols=o.cols||Math.max(1,Math.round(fw/(o.sp||1.6)));
+ const top=o.top||0,bot=o.bot||0,rh=(ch-top-bot)/rows,cwid=cw/cols;
+ for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){
+  const ww=cwid*(o.ww||.5),wh=rh*(o.wh||.55),x=k*cwid+(cwid-ww)/2,y=top+r*rh+(rh-wh)*.55;
+  const lit=rnd()<(o.lit??.35);
+  if(o.frame){g.fillStyle=o.frame;g.fillRect(x-3,y-3,ww+6,wh+6)}
+  g.fillStyle=lit?(o.litc||'#f7d98f'):o.win;
+  if(o.arch){g.beginPath();g.moveTo(x,y+wh);g.lineTo(x,y+ww/2);g.arc(x+ww/2,y+ww/2,ww/2,Math.PI,0);g.lineTo(x+ww,y+wh);g.closePath();g.fill()}
+  else g.fillRect(x,y,ww,wh);
+  if(o.mull){g.fillStyle=o.frame||'rgba(255,255,255,.5)';g.fillRect(x+ww/2-1,y,2,wh)}
+ }
+ if(o.glass){g.fillStyle='rgba(255,255,255,.12)';g.beginPath();g.moveTo(0,ch*.1);g.lineTo(cw*.4,0);g.lineTo(cw*.65,0);g.lineTo(0,ch*.45);g.fill()}
+ if(o.band){g.fillStyle=o.band;for(let r=1;r<rows;r++)g.fillRect(0,top+r*rh-2,cw,4)}
+ if(o.crack){g.strokeStyle='rgba(60,45,35,.55)';g.lineWidth=2;for(let k=0;k<o.crack;k++){let x=rnd()*cw,y=rnd()*ch*.5;g.beginPath();g.moveTo(x,y);for(let s=0;s<6;s++){x+=(rnd()-.5)*20;y+=8+rnd()*12;g.lineTo(x,y)}g.stroke()}}
+ const t=new THREE.CanvasTexture(c);t.anisotropy=4;return new THREE.MeshLambertMaterial({map:t});
+}
+function fbox(w,h,d,o,x,y,z,p,roof){
+ const side=facade(d,h,o),front=facade(w,h,o),tp=M(roof||o.roof||0xcfc4b2);
+ const m=sh(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),[side,side,tp,tp,front,front]));m.position.set(x,y+h/2,z);p.add(m);return m}
+
+/* sign texture */
+function sign(text,sub,w,h,bg,fg){const c=document.createElement('canvas');c.width=512;c.height=Math.round(512*h/w);const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.font=`800 ${c.height*(sub?.38:.55)}px Figtree, sans-serif`;g.fillText(text,c.width/2,c.height*(sub?.38:.52));if(sub){g.font=`600 ${c.height*.2}px Figtree, sans-serif`;g.fillText(sub,c.width/2,c.height*.76)}const t=new THREE.CanvasTexture(c);t.anisotropy=4;return new THREE.MeshLambertMaterial({map:t})}
+
+/* palette */
+const SAND=0xe6d3b2,STONE=0xd9c29b,STONED=0xb89d77,TILE=0xa65a4c,BRICK=0x9e4a34,BRICKD=0x7d3a2a,GRASS=0x8fae5c,GRASSD=0x6f9147,CEDAR=0x3d6b3e,WHITE=0xf3eee4,DARK=0x3b4146;
+
+/* ground */
+const world=new THREE.Group();scene.add(world);
+(function sea(){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#55838a';g.fillRect(0,0,512,512);g.strokeStyle='rgba(255,235,230,.11)';g.lineWidth=2;for(let i=0;i<260;i++){const x=rnd()*512,y=rnd()*512,l=6+rnd()*14;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+l/2,y-2,x+l,y);g.stroke()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(14,14);const m=new THREE.Mesh(new THREE.PlaneGeometry(700,700),new THREE.MeshLambertMaterial({map:t}));m.rotation.x=-Math.PI/2;m.position.y=-1.6;m.receiveShadow=true;scene.add(m)})();
+function tiles(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#d6cdc1';g.fillRect(0,0,256,256);for(let y=0;y<8;y++)for(let x=0;x<8;x++){g.fillStyle=`rgba(120,90,50,${.03+rnd()*.06})`;g.fillRect(x*32+1,y*32+1,30,30)}g.fillStyle='rgba(120,90,50,.18)';for(let i=0;i<=8;i++){g.fillRect(i*32,0,1,256);g.fillRect(0,i*32,256,1)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(16,12);return t}
+const IW=64,ID=48;
+function stoneWall(c){const cv=document.createElement('canvas');cv.width=256;cv.height=32;const g=cv.getContext('2d');g.fillStyle=c;g.fillRect(0,0,256,32);for(let r=0;r<2;r++)for(let k=0;k<9;k++){const x=k*32-(r?16:0);g.fillStyle=`rgba(${rnd()<.5?'60,40,25':'255,240,225'},${.06+rnd()*.08})`;g.fillRect(x+1,r*16+1,30,14)}g.fillStyle='rgba(50,35,20,.25)';g.fillRect(0,15,256,2);for(let r=0;r<2;r++)for(let k=0;k<9;k++)g.fillRect(k*32-(r?16:0),r*16,2,16);const t=new THREE.CanvasTexture(cv);t.wrapS=THREE.RepeatWrapping;t.repeat.set(6,1);return new THREE.MeshLambertMaterial({map:t})}
+const SW=stoneWall('#ada08f');const top=sh(new THREE.Mesh(new THREE.BoxGeometry(IW,2.4,ID),[SW,SW,new THREE.MeshLambertMaterial({map:tiles()}),SW,SW,SW]));top.position.y=-1.2;world.add(top);
+box(IW+2,1,ID+2,0x9c8466,0,-2.4,0,world);
+// quay posts
+for(let x=-IW/2+2;x<=IW/2-2;x+=4){cyl(.22,.26,.9,0x5a4a3a,x,0,ID/2-.6,world,8);}
+for(let z=-ID/2+2;z<=ID/2-2;z+=4){cyl(.22,.26,.9,0x5a4a3a,IW/2-.6,0,z,world,8);}
+box(IW-.6,.1,.6,GRASSD,0,0,-ID/2+.3,world);box(.6,.1,ID-.6,GRASSD,-IW/2+.3,0,0,world);box(.6,.1,ID-.6,GRASSD,IW/2-.3,0,0,world);
+// corniche promenade + rail
+box(IW-2,.12,4,0xefe2c8,0,0,ID/2-3.2,world);box(IW-2,.12,.25,0xffffff,0,.9,ID/2-1.3,world);
+for(let x=-IW/2+2;x<=IW/2-2;x+=2)box(.12,.9,.12,0xffffff,x,0,ID/2-1.3,world);
+// roads
+box(IW-6,.06,3.2,0xc9b799,0,0,9,world);box(3.2,.06,ID-10,0xc9b799,-6,0,-1,world);box(3.2,.06,30,0xc9b799,10,0,-6,world);
+// grass beds
+[[-26,-20,8,5],[24,-18,10,7],[-26,16,9,5]].forEach(([x,z,w,d])=>{box(w,.4,d,STONED,x,0,z,world);box(w-.4,.1,d-.4,GRASS,x,.4,z,world)});
+
+/* decor */
+const anim=[];const GC=document.createElement('canvas');GC.width=GC.height=64;{const g=GC.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,220,170,1)');r.addColorStop(1,'rgba(255,200,150,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}const GLOW=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(GC),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.6});
+function palm(x,z,p=world,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);p.add(g);const tr=cyl(.18,.28,4.2,0x8b6a48,0,0,0,g,6);tr.rotation.z=.08;for(let i=0;i<7;i++){const f=sh(new THREE.Mesh(new THREE.BoxGeometry(2.4,.08,.55),M(i%2?0x5f8f3e:0x4f7f34)));f.geometry.translate(1.2,0,0);f.position.set(.3,4.2,0);f.rotation.y=i/7*Math.PI*2;f.rotation.z=-.45;g.add(f)}return g}
+function cedar(x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);world.add(g);cyl(.25,.35,2.2,0x6b4f36,0,0,0,g,6);[[2.6,1.4],[2.1,2.2],[1.5,3],[.9,3.7]].forEach(([r,y])=>cyl(r,r*1.08,.45,CEDAR,0,y,0,g,7));return g}
+function tree(x,z,s=1,c=0x8ea24a){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);world.add(g);cyl(.18,.24,1.6,0x6b4f36,0,0,0,g,6);const m=sh(new THREE.Mesh(new THREE.IcosahedronGeometry(1.4,0),M(c)));m.position.y=2.6;g.add(m);const m2=sh(new THREE.Mesh(new THREE.IcosahedronGeometry(1,0),M(c)));m2.position.set(.8,2.1,.5);g.add(m2);const m3=sh(new THREE.Mesh(new THREE.IcosahedronGeometry(1.1,0),M(c)));m3.position.set(-.8,2.3,-.3);g.add(m3);const m4=sh(new THREE.Mesh(new THREE.IcosahedronGeometry(.9,0),M(c)));m4.position.set(.1,3.5,.1);g.add(m4);return g}
+function lamp(x,z){cyl(.06,.08,2.4,0x2f3337,x,0,z,world,6);const l=new THREE.Mesh(new THREE.SphereGeometry(.22,8,6),new THREE.MeshBasicMaterial({color:0xfff1c4}));l.position.set(x,2.5,z);world.add(l);const h=new THREE.Sprite(GLOW);h.scale.set(2.4,2.4,1);h.position.copy(l.position);world.add(h)}
+for(let x=-28;x<=28;x+=7){palm(x,ID/2-3.3,world,.95);lamp(x+3.5,ID/2-2)}
+{const bm=new THREE.MeshBasicMaterial({color:0xffe2a8});for(let x=-24.5;x<24.5;x+=7)for(let k=1;k<10;k++){const f=k/10,b=new THREE.Mesh(new THREE.SphereGeometry(.09,6,4),bm);b.position.set(x+7*f,2.45-Math.sin(f*Math.PI)*.7,ID/2-2);world.add(b)}}
+const car=(c,z,sp,x0)=>{const g=new THREE.Group();g.position.set(x0,0,z);world.add(g);box(1.9,.55,.95,c,0,.2,0,g);box(1.1,.45,.85,0xe9e4da,-.1,.75,0,g);[[-.6,.45],[.6,.45],[-.6,-.45],[.6,-.45]].forEach(([a,b])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.15,10),M(0x2a2a2a));w.rotation.x=Math.PI/2;w.position.set(a,.22,b);g.add(w)});if(sp<0)g.rotation.y=Math.PI;anim.push(t=>{g.position.x=((x0+sp*t+28)%56+56)%56-28})};
+car(0xc9574a,8.3,2.2,-10);car(0xe9d8a6,9.7,-1.8,12);car(0x7f9f8a,8.3,2.2,15);
+{const g=new THREE.Group();g.position.set(0,-1.2,40);world.add(g);box(7,1,2.2,0xf2ede4,0,0,0,g);box(7.1,.25,2.25,0x2f4f7a,0,.3,0,g);box(3.6,1,1.8,0xf7f3ea,-.6,1,0,g);box(1.4,.5,1.4,0x2f4f7a,-.9,2,0,g);anim.push(t=>{g.position.x=((t*1.2)%240)-90;g.position.y=-1.2+Math.sin(t*1.3)*.06})}
+[[-29,-21],[-22,-21],[-27,13],[27,-21],[-30,0],[29,2]].forEach(([x,z],i)=>cedar(x,z,.8+((i*37)%5)/10));
+[[-20,-19],[22,-16],[27,-19],[-24,15],[-14,-22],[19,-20]].forEach(([x,z],i)=>tree(x,z,.85,i%2?0xd99a3b:0x9bb04e));
+
+/* pigeon rocks in the sea */
+(function(){const g=new THREE.Group();g.position.set(-40,-1.6,30);world.add(g);const rm=M(0xc9a87e);const r1=sh(new THREE.Mesh(new THREE.DodecahedronGeometry(3.2,0),rm));r1.scale.set(1,1.9,.9);r1.position.set(0,4,0);g.add(r1);const r2=sh(new THREE.Mesh(new THREE.DodecahedronGeometry(2.4,0),rm));r2.scale.set(1.5,1.3,1);r2.position.set(5.5,2.6,2);g.add(r2);const a=sh(new THREE.Mesh(new THREE.TorusGeometry(2.4,1,5,8,Math.PI),rm));a.position.set(5.5,.3,2);a.rotation.y=Math.PI/4;g.add(a);const tp=sh(new THREE.Mesh(new THREE.ConeGeometry(1.2,1,6),M(GRASSD)));tp.position.set(0,9.6,0);g.add(tp)})();
+
+/* clouds */
+const clouds=[];[[-30,26,-48],[20,28,-60],[45,24,-40]].forEach(([x,y,z])=>{const g=new THREE.Group();g.position.set(x,y,z);[[0,0,0,3],[3,.4,.5,2.4],[-2.8,-.2,.3,2.2],[1,1.6,0,2]].forEach(([a,b,c,r])=>{const m=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),M(0xfffaf2));m.position.set(a,b,c);g.add(m)});scene.add(g);clouds.push(g)});
+
+/* ---------- BUILDINGS ---------- */
+const groups={};
+function bld(id,x,z,top,zoom,ax=0,az=0){const g=new THREE.Group();g.position.set(x,0,z);g.userData={id,top:new THREE.Vector3(x+ax,top,z+az),zoom};world.add(g);groups[id]=g;
+ const ring=new THREE.Mesh(new THREE.RingGeometry(5.6,6.3,48),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.0,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.15;g.add(ring);g.userData.ring=ring;return g}
+
+// 1 B7 Tower: clock tower
+{const g=bld('b7',0,-2,26.5,1.5);
+ box(10,.5,10,STONED,0,0,0,g);
+ fbox(7,9,7,{wall:'#e9d8b6',win:'#57606a',arch:1,fl:3,sp:1.75,frame:'#cbb48c',lit:.4},0,.5,0,g,0xd6c39f);
+ box(7.6,.5,7.6,0xcdb48a,0,9.5,0,g);
+ fbox(5.6,7,5.6,{wall:'#e2cfa9',win:'#4f5962',arch:1,fl:3.5,sp:1.4,frame:'#c4ab80',lit:.5},0,10,0,g);
+ box(6.2,.5,6.2,0xcdb48a,0,17,0,g);
+ const clk=sh(new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.3,.2,24),M(0xfaf5e8)));clk.rotation.x=Math.PI/2;clk.position.set(0,15.6,2.85);g.add(clk);
+ const clk2=clk.clone();clk2.rotation.set(0,0,Math.PI/2);clk2.position.set(2.85,15.6,0);g.add(clk2);
+ fbox(4,4,4,{wall:'#d8c39b',win:'#3f474f',arch:1,rows:1,cols:2,ww:.55,wh:.8,lit:.2},0,17.5,0,g);
+ const sp=sh(new THREE.Mesh(new THREE.ConeGeometry(2.7,3.2,4),M(0xc9a77a)));sp.rotation.y=Math.PI/4;sp.position.set(0,23.1,0);g.add(sp);
+ const crown=new THREE.Mesh(new THREE.OctahedronGeometry(.8,0),new THREE.MeshLambertMaterial({color:0xe6b84a,emissive:0x5a3a00}));crown.position.set(0,25.3,0);g.add(crown);anim.push(t=>crown.rotation.y=t*.8);
+ const bn=sign('B7','Promoted 2026',4,1.6,'#a63d26','#fff');const bm=new THREE.Mesh(new THREE.PlaneGeometry(4,1.6),bn);bm.position.set(0,6.2,3.52);g.add(bm);
+ [[-4.4,-4.4],[4.4,-4.4],[-4.4,4.4],[4.4,4.4]].forEach(([a,b])=>palm(a,b,g,.55));
+}
+// 2 EACEA: Lebanese central-hall house, triple arches, red tile roof, EU flag
+{const g=bld('eacea',-17,-11,13.5,1.6);
+ box(13,.4,10,STONED,0,0,0,g);
+ fbox(11,4.2,8,{wall:'#ecdcbc',win:'#4a6a8a',arch:1,fl:4.2,sp:1.8,ww:.5,wh:.7,frame:'#f7efe0',lit:.3,band:'#d7c39d'},0,.4,0,g,0xd8c7a6);
+ fbox(11,4.2,8,{wall:'#ecdcbc',win:'#4a6a8a',arch:1,cols:5,fl:4.2,ww:.55,wh:.72,frame:'#f7efe0',lit:.45},0,4.6,0,g);
+ box(11.6,.35,8.6,0xd7c39d,0,8.8,0,g);
+ hip(11.8,8.8,3.4,TILE,0,9.15,0,g);
+ // balcony with triple arch accent
+ box(4.4,.25,1.4,0xf7efe0,0,4.4,4.6,g);box(4.4,.8,.1,0xffffff,0,4.65,5.25,g);
+ cyl(.07,.07,5.2,0xe8e8e8,4.8,9,2.5,g,6);
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.4),sign('★','',2.2,1.4,'#1f3f99','#f4c430'));fl.position.set(5.95,13.4,2.5);fl.rotation.y=Math.PI/2*0;fl.material.side=THREE.DoubleSide;g.add(fl);fl.position.x=5.9;anim.push(t=>fl.rotation.y=Math.sin(t*2)*.15);
+ const ai=new THREE.Mesh(new THREE.OctahedronGeometry(.55,0),new THREE.MeshLambertMaterial({color:0xb48cff,emissive:0x3a1a80}));ai.position.set(-3,13.2,0);g.add(ai);anim.push(t=>{ai.rotation.y=t;ai.position.y=13.2+Math.sin(t*1.6)*.3});
+ cedar(-7.5,3,.7).position.add(new THREE.Vector3(-17,0,-11));
+ palm(6.8,-3,g,.8);
+ for(let i=0;i<6;i++){const b=sh(new THREE.Mesh(new THREE.IcosahedronGeometry(.5+rnd()*.3,0),M(i%2?0xc2408a:0xd65a9e)));b.position.set(5.6,.8+i*.75,3.9-(i%3)*.4);g.add(b)}
+}
+// 3 Allianz: modern glass tower
+{const g=bld('allianz',-17,5,17.5,1.6);
+ box(11,.4,10,0xd1cfc7,0,0,0,g);
+ fbox(8,3,7,{wall:'#cfd6da',win:'#2f4a5c',rows:1,sp:1.3,ww:.8,wh:.7,lit:.6,litc:'#f3d58b'},0,.4,0,g,0xbfc6ca);
+ fbox(7,13,6,{wall:'#7fa2b5',win:'#3c5f75',fl:1.3,sp:1,ww:.8,wh:.7,lit:.3,litc:'#f6dc98',glass:1,band:'#e7ecef'},0,3.4,0,g,0xa8b6bd);
+ box(2.4,1.2,2,0x9aa4aa,-1.6,16.4,-1,g);box(1.2,.8,1.2,0x7e888e,1.8,16.4,1.4,g);
+ const s=new THREE.Mesh(new THREE.PlaneGeometry(5.6,1.1),sign('Allianz Technology','',5.6,1.1,'#1f3f99','#ffffff'));s.position.set(0,2.2,3.52);g.add(s);
+ tree(4.8,3.6,.7,0x9bb04e).position.add(new THREE.Vector3(-17,0,5));
+}
+// billboard between client buildings
+{const g=new THREE.Group();g.position.set(-26.5,0,-3);g.rotation.y=Math.PI/4;world.add(g);cyl(.12,.12,4,DARK,-2.2,0,0,g,6);cyl(.12,.12,4,DARK,2.2,0,0,g,6);const m=new THREE.Mesh(new THREE.BoxGeometry(6,2.6,.2),[M(DARK),M(DARK),M(DARK),M(DARK),sign('74.6% billable','Utilisation YTD · goal 75%',6,2.6,'#fbf7ef','#1d1a16'),M(DARK)]);m.position.y=4.3;m.castShadow=true;g.add(m)}
+// 4 Harbour: lighthouse + harbour office + pier + boats
+{const g=bld('harbour',23,15,12.6,1.7,3.5,-2.2);
+ fbox(6,3.4,4.5,{wall:'#f2ebdc',win:'#3c6478',rows:1,sp:1.5,ww:.55,wh:.6,frame:'#2c5d73',lit:.5},-1.5,0,-1,g,0x2c5d73);
+ prism(6.4,1.6,5,0x2c5d73,-1.5,3.4,-1,g);
+ const lh=new THREE.Group();lh.position.set(3.5,0,-2.2);g.add(lh);
+ for(let i=0;i<5;i++)cyl(1.1-i*.1,1.2-i*.1,2,i%2?0x2f3337:0xf6f1e6,0,i*2,0,lh,12);
+ cyl(.9,.9,1.2,0x2f3337,0,10,0,lh,8);const bea=new THREE.Mesh(new THREE.SphereGeometry(.6,10,8),new THREE.MeshBasicMaterial({color:0xffe9a3}));bea.position.y=10.6;lh.add(bea);
+ hip(2,2,1.2,0x2f3337,0,11.2,0,lh);
+ // pier
+ box(3,.3,16,0x9b7a55,-2,-.6,12,g);for(let z=5;z<20;z+=3){cyl(.2,.2,2.2,0x6b5036,-3.4,-2,z,g,6);cyl(.2,.2,2.2,0x6b5036,-.6,-2,z,g,6)}
+ const names=['P&V','Allianz','Belfius'],cols=[0xf4efe4,0xe9f0f4,0xf6ecd9];
+ names.forEach((n,i)=>{const b=new THREE.Group();b.position.set(i%2?2.4:-6.6,-1.5,11+i*3.5);g.add(b);box(3.6,.9,1.5,cols[i],0,0,0,b);box(1.4,.8,1.1,0x2c5d73,-.4,.9,0,b);cyl(.05,.05,3.4,0x5a4a3a,.8,.9,0,b,5);prism(1.4,2.6,.05,0xffffff,.8,1.6,.05,b,0).scale.set(1,1,1);const lb=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.6),sign(n,'',2.4,.6,'#fbf7ef','#a63d26'));lb.position.set(0,.45,.76);b.add(lb);anim.push(t=>{b.position.y=-1.5+Math.sin(t*1.5+i)*.12;b.rotation.z=Math.sin(t*1.2+i)*.03})});
+}
+// 5 AI Workshop: modern sawtooth roof + glowing star
+{const g=bld('ai',22,-7,11,2);
+ box(12,.4,10,0xd8d3ca,0,0,0,g);
+ fbox(10,5,8,{wall:'#f1efe9',win:'#3b3554',rows:2,sp:1.6,ww:.8,wh:.6,lit:.55,litc:'#d9c4ff'},0,.4,0,g,0xdcd6ea);
+ for(let i=0;i<4;i++)prism(2,1.6,8,i%2?0x6a3fb5:0xe4e0f0,0,5.4,-3+i*2,g,Math.PI/2);
+ const st=new THREE.Mesh(new THREE.OctahedronGeometry(1.2,0),new THREE.MeshLambertMaterial({color:0xb48cff,emissive:0x5a2aa0}));st.scale.set(1,1.5,.35);st.position.set(0,10.2,0);g.add(st);anim.push(t=>{st.rotation.y=t*.9;st.position.y=10.2+Math.sin(t*1.5)*.35});
+ const s=new THREE.Mesh(new THREE.PlaneGeometry(5,1),sign('AI Workshop','',5,1,'#6a3fb5','#ffffff'));s.position.set(0,3.6,4.02);g.add(s);
+}
+// 6 Library: Beirut houses
+const BPAL=['#ecd9b8','#f1e0cc','#e6c7a6','#efe6d4','#e8cdb8','#f0d6c2'],SHUT=['#5f8a72','#4f7397','#7a9a8a','#8a6a4f'];let bpi=0;
+function gableHouse(p,x,z,w,h,d){const g=new THREE.Group();g.position.set(x,0,z);p.add(g);const k=bpi++,wall=BPAL[k%BPAL.length],sc=SHUT[k%SHUT.length];
+ fbox(w,h,d,{wall,win:'#46607a',arch:1,fl:2.4,sp:1.25,ww:.5,wh:.66,frame:sc,lit:.4,band:'#d6c09e'},0,0,0,g,0xd9c7a8);
+ box(w+.3,.2,d+.3,0xd6c09e,0,h-.1,0,g);hip(w+.4,d+.4,1.5,TILE,0,h+.1,0,g);
+ for(let y=2.4;y<h-1;y+=2.4){box(w*.7,.12,.7,0xe9dcc4,0,y,d/2+.35,g);box(w*.7,.45,.05,0x3b3b3b,0,y+.12,d/2+.68,g)}
+ if(k%2===0){for(let i=0;i<4;i++){const b=sh(new THREE.Mesh(new THREE.IcosahedronGeometry(.45+rnd()*.3,0),M(i%2?0xc2408a:0xd65a9e)));b.position.set(w/2-.3+(rnd()-.5)*.4,.9+i*.9,d/2+.25);g.add(b)}}
+ return g}
+{const g=bld('library',9,-17,12,2);
+ box(16,.4,8,STONED,0,0,0,g);
+ gableHouse(g,-5,0,3.6,8,6);gableHouse(g,-1.4,0,3.4,9,6);gableHouse(g,2.1,0,3.6,8.4,6);gableHouse(g,5.6,0,3.4,7.6,6);
+ [-5,-1.4,2.1,5.6].forEach(x=>box(2.6,1.4,.15,0xf6efe2,x,.4,3.08,g));
+ const s=new THREE.Mesh(new THREE.PlaneGeometry(5.6,1),sign('Library','',5.6,1,'#f6efe2','#7d3a2a'));s.position.set(.4,2.7,3.1);g.add(s);
+}
+// 7 Academy: classical portico
+{const g=new THREE.Group();g.position.set(-4,0,-18);g.userData={id:'library'};world.add(g);window.__acad=g;
+ for(let i=0;i<3;i++)box(10-i*.6,.3,7.6-i*.6,0xe9dfcd,0,i*.3,.4,g);
+ fbox(8.4,5,5.6,{wall:'#f3ebdc',win:'#5a6470',rows:1,sp:2,ww:.4,wh:.6,arch:1,lit:.3},0,.9,-.6,g,0xe2d6c0);
+ for(let i=0;i<6;i++)cyl(.28,.32,5,0xfbf6ec,-3.6+i*1.44,.9,2.8,g,10);
+ box(9,.6,6.8,0xe9dfcd,0,5.9,.2,g);
+ prism(9,1.8,6.8,0xe2d6c0,0,6.5,.2,g);
+ const d=sh(new THREE.Mesh(new THREE.SphereGeometry(1.4,12,8,0,Math.PI*2,0,Math.PI/2),M(0x6f8f86)));d.position.set(0,7.3,-1.5);g.add(d);
+}
+// 8 Square: plaza with houses, terrace, posters, fountain
+{const g=bld('square',12,5,10,1.8);
+ const pl=new THREE.Mesh(new THREE.BoxGeometry(14,.12,12),M(0xd7c2a0));pl.position.y=.06;pl.receiveShadow=true;g.add(pl);
+ [[-5,-4.2],[-1.6,-4.2],[1.8,-4.2],[5.2,-4.2]].forEach(([x,z],i)=>{gableHouse(g,x,z,3.3,6.5+(i%2)*1.2,3.6)});
+ const PC=['#a63d26','#1f3f99','#2f6b3a','#d99a3b'],PT=['Trust','IBMers','Growth','Next 90'];
+ [-5,-1.6,1.8,5.2].forEach((x,i)=>{const pm=new THREE.Mesh(new THREE.PlaneGeometry(1.8,2.4),sign(PT[i],'90 yrs',1.8,2.4,PC[i],'#ffffff'));pm.position.set(x,2.2,-2.38);g.add(pm)});
+ const f=cyl(1.6,1.8,.6,0xe9dfcd,0,0,1.4,g,16);cyl(.25,.25,1.6,0xe9dfcd,0,.6,1.4,g,8);const w=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.4,.1,16),M(0x7fb3bb));w.position.set(0,.62,1.4);g.add(w);
+ [[-4.5,2.5,0xa63d26],[4.2,2.8,0x2f6b3a],[-3.8,4.8,0xd99a3b],[4.6,5,0xa63d26]].forEach(([x,z,c])=>{cyl(.05,.05,2.2,0x3b3b3b,x,0,z,g,5);const u=sh(new THREE.Mesh(new THREE.ConeGeometry(1.4,.7,8),M(c)));u.position.set(x,2.4,z);g.add(u);cyl(.6,.6,.08,0xf6efe2,x,.8,z,g,10);cyl(.06,.06,.8,0x3b3b3b,x,0,z,g,5);[[-1,0],[1,0]].forEach(([a,b])=>box(.4,.5,.4,0x6b4f36,x+a,0,z+b,g))});
+ const fr=new THREE.Group();fr.position.set(-6.2,0,4.6);g.add(fr);box(2,1.6,1.4,0xf4d35e,0,0,0,fr);box(2.2,.2,1.6,0xa63d26,0,1.6,0,fr);
+}
+
+
+/* ---------- ISLAND 2: flops & lessons ---------- */
+{
+ const IX=78,IZ=0,W2=44,D2=36;
+ const c=document.createElement('canvas');c.width=c.height=256;const x2=c.getContext('2d');x2.fillStyle='#cbc0b2';x2.fillRect(0,0,256,256);for(let y=0;y<8;y++)for(let x=0;x<8;x++){x2.fillStyle=`rgba(90,70,50,${.04+rnd()*.08})`;x2.fillRect(x*32+1,y*32+1,30,30)}x2.fillStyle='rgba(90,70,50,.2)';for(let i=0;i<=8;i++){x2.fillRect(i*32,0,1,256);x2.fillRect(0,i*32,256,1)}x2.strokeStyle='rgba(70,55,40,.35)';x2.lineWidth=1.5;for(let k=0;k<10;k++){let a=rnd()*256,b=rnd()*256;x2.beginPath();x2.moveTo(a,b);for(let s=0;s<5;s++){a+=(rnd()-.5)*30;b+=(rnd()-.5)*30;x2.lineTo(a,b)}x2.stroke()}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(11,9);
+ const sd=stoneWall('#a19482');const top2=sh(new THREE.Mesh(new THREE.BoxGeometry(W2,2.4,D2),[sd,sd,new THREE.MeshLambertMaterial({map:t}),sd,sd,sd]));top2.position.set(IX,-1.2,IZ);world.add(top2);
+ box(W2+2,1,D2+2,0x8a7860,IX,-2.4,IZ,world);
+ [[IX+W2/2-1,IZ-D2/2+1],[IX-W2/2+2,IZ+D2/2-1],[IX+W2/2-1,IZ+6]].forEach(([x,z])=>{const r=sh(new THREE.Mesh(new THREE.DodecahedronGeometry(1.5,0),M(0x9c8a70)));r.position.set(x,-.7,z);world.add(r)});
+ box(W2-2,.06,3.2,0xbfae92,IX,0,9,world);box(3.2,.06,26,0xbfae92,70,0,-4,world);
+ box(24,.5,3.6,0xc8b08a,44,-.5,9,world);
+ for(let x=33;x<=55;x+=2){box(.15,1,.15,0xffffff,x,0,7.3,world);box(.15,1,.15,0xffffff,x,0,10.7,world)}
+ box(24,.12,.2,0xffffff,44,1,7.3,world);box(24,.12,.2,0xffffff,44,1,10.7,world);
+ [38,44,50].forEach(x=>cyl(.6,.7,2,0xb89d77,x,-2.5,9,world,8));
+ const rub=(x,z)=>{for(let i=0;i<6;i++)box(.4+rnd()*.7,.3+rnd()*.5,.4+rnd()*.7,rnd()<.5?0xb7a88f:0x9e8f78,x+(rnd()-.5)*2.4,0,z+(rnd()-.5)*2.4,world)};
+ [[60,15],[96,-14],[76,-16],[97,13]].forEach(([x,z])=>rub(x,z));
+ const barrier=(x,z,ry=0)=>{const b=new THREE.Group();b.position.set(x,0,z);b.rotation.y=ry;world.add(b);box(.12,.9,.12,0x333333,-1,0,0,b);box(.12,.9,.12,0x333333,1,0,0,b);for(let i=0;i<4;i++)box(.5,.35,.1,i%2?0xffffff:0xe2582b,-.75+i*.5,.55,0,b)};
+ barrier(79.5,12.5,Math.PI/2);barrier(88.5,12.5,Math.PI/2);
+ [[58,-16],[66,16],[90,-15],[98,6],[74,15],[86,-16]].forEach(([x,z],i)=>tree(x,z,.55+(i%3)*.12,i%2?0x9bb04e:0x7fa64a));
+ for(let i=0;i<22;i++){const f=new THREE.Mesh(new THREE.SphereGeometry(.18,6,4),M([0xf2c94c,0xe07a5f,0xf4f1de,0xc77dff][i%4]));f.position.set(IX+(rnd()-.5)*40,.2,IZ+(rnd()-.5)*32);world.add(f)}
+ [60,66,76,88,97].forEach(x=>lamp(x,6.6));
+ const ruin=(x,z,ry)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;world.add(g);for(let i=0;i<5;i++)box(1,.6+rnd()*2.2,.6,0xcdbb9c,i-2,0,0,g)};ruin(97,-8,Math.PI/2);ruin(59,13.5,0);ruin(75,16.5,0);
+}
+function scaff(p,x,z,w,d,h,lvl){const g=new THREE.Group();g.position.set(x,0,z);p.add(g);const pc=0x8a8f94,pl=0xc89b5a;
+ for(const sx of[-w/2,w/2])for(const sz of[-d/2,d/2])box(.12,h,.12,pc,sx,0,sz,g);
+ for(let y=2;y<=h;y+=2.2){box(w,.12,.12,pc,0,y,-d/2,g);box(w,.12,.12,pc,0,y,d/2,g);box(.12,.12,d,pc,-w/2,y,0,g);box(.12,.12,d,pc,w/2,y,0,g)}
+ for(let y=2;y<=(lvl||h);y+=2.2)box(w,.1,d*.9,pl,0,y,0,g);return g}
+// 2·1 Stage: amphitheatre
+{const g=bld('stage',62,1,7.5,1.8);g.userData.isl=2;
+ for(let i=0;i<4;i++){const R=2.2+i,n=Math.round(Math.PI*R);for(let k=0;k<=n;k++){const th=k/n*Math.PI,m=box(1.1,(i+1)*.45,1,i%2?0xe8dcc4:0xd9cbb0,R*Math.cos(th),0,-R*Math.sin(th),g);m.rotation.y=th+Math.PI/2}}
+ box(5,.5,2.6,0xb98b5a,0,0,1.8,g);cyl(.05,.05,1.4,0x333333,0,.5,1.8,g,6);
+ [[-3.2,3],[3.2,3]].forEach(([x,z])=>{cyl(.1,.1,4.5,DARK,x,0,z,g,6);box(.8,.6,.6,0x2f3337,x,4.5,z,g);const b=new THREE.Mesh(new THREE.SphereGeometry(.25,8,6),new THREE.MeshBasicMaterial({color:0xfff1c4}));b.position.set(x,4.8,z-.35);g.add(b)});
+}
+// 2·2 Town Hall: cracked facade, scaffolding coming down
+{const g=bld('townhall',62,-11,12.5,1.8);g.userData.isl=2;
+ box(10,.4,9,0xb8a88c,0,0,0,g);
+ fbox(8,6.6,6.5,{wall:'#efe4cf',win:'#4f5962',arch:1,fl:3.3,sp:1.6,frame:'#d8c7a8',lit:.4,band:'#d8c7a8',crack:3},0,.4,0,g,0xd8c7a8);
+ hip(8.6,7,2.2,TILE,0,7,0,g);
+ scaff(g,4.9,0,1.4,7,7,4.4);
+ const s=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.1),sign('Who does what','',3.4,1.1,'#1f3f99','#ffffff'));s.position.set(0,2.1,3.27);g.add(s);
+ box(1.6,.4,1,0xc89b5a,-3.6,.4,3.9,g);box(1.6,.4,1,0xc89b5a,-3.4,.8,4,g);
+}
+// 2·3 Workshop: crane lifting the new AI roof
+{const g=bld('workshop2',82,-8,11.5,1.9);g.userData.isl=2;
+ box(11,.4,9,0xc9c2b4,0,0,0,g);
+ fbox(9,4.6,7,{wall:'#f1efe9',win:'#3b3554',rows:2,sp:1.6,ww:.8,wh:.6,lit:.55,litc:'#d9c4ff',crack:2},0,.4,0,g,0xdcd6ea);
+ for(let i=0;i<3;i++)prism(2,1.5,7,i%2?0x6a3fb5:0xe4e0f0,0,5,-2.5+i*2,g,Math.PI/2);
+ const s=new THREE.Mesh(new THREE.PlaneGeometry(5,1),sign('Innovation Track','',5,1,'#6a3fb5','#ffffff'));s.position.set(0,3.4,3.52);g.add(s);
+ const cr=new THREE.Group();cr.position.set(-5.5,0,4.5);g.add(cr);box(.7,15,.7,0xe3b23c,0,0,0,cr);
+ const jib=new THREE.Group();jib.position.y=15;cr.add(jib);box(13,.45,.45,0xe3b23c,3.5,0,0,jib);box(2,1,1,0x555b60,-2.4,-.5,0,jib);box(1.2,1.2,1.2,0xf6f1e6,0,-1.2,.9,jib);
+ const hook=new THREE.Group();hook.position.set(7.8,0,0);jib.add(hook);box(.05,5,.05,0x333333,0,-5,0,hook);prism(1.8,1.2,4,0x6a3fb5,0,-6.3,0,hook,Math.PI/2);
+ const st=new THREE.Mesh(new THREE.OctahedronGeometry(.8,0),new THREE.MeshLambertMaterial({color:0xb48cff,emissive:0x5a2aa0}));st.scale.set(1,1.5,.35);st.position.set(2.5,7.8,0);g.add(st);
+ anim.push(t=>{jib.rotation.y=.69+Math.sin(t*.4)*.08;hook.position.y=Math.sin(t*.8)*.3;st.rotation.y=t*.9});
+}
+// 2·4 Mill: windmill powered by agents
+{const g=bld('mill',93,0,12.5,1.9);g.userData.isl=2;
+ box(7,.4,7,0xb8a88c,0,0,0,g);cyl(2,2.6,7,0xe6d2b0,0,.4,0,g,10);
+ const cap=sh(new THREE.Mesh(new THREE.ConeGeometry(2.4,2.4,10),M(TILE)));cap.position.set(0,8.6,0);g.add(cap);
+ box(1,1.6,.3,0x5b3a2e,0,.4,2.45,g);
+ const hub=new THREE.Group();hub.position.set(0,7.4,2.5);g.add(hub);
+ for(let i=0;i<4;i++){const a=new THREE.Group();a.rotation.z=i*Math.PI/2;hub.add(a);box(.25,5,.15,0x6b4f36,0,0,0,a);box(1.1,3.6,.08,0xf4efe4,.7,1.3,0,a)}
+ const gems=new THREE.Group();gems.position.set(0,4.5,0);g.add(gems);
+ for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.OctahedronGeometry(.35,0),new THREE.MeshLambertMaterial({color:0xb48cff,emissive:0x5a2aa0}));m.position.set(Math.cos(i*2.09)*3.4,i*.7,Math.sin(i*2.09)*3.4);gems.add(m)}
+ anim.push(t=>{hub.rotation.z=-t*1.4;gems.rotation.y=t*.6});
+}
+// 2·5 Billboard: still under construction
+{const g=bld('billboard',84,14,9.8,1.9);g.userData.isl=2;
+ box(8,.3,5,0xa8987e,0,0,0,g);cyl(.15,.15,5,DARK,-3,0,0,g,6);cyl(.15,.15,5,DARK,3,0,0,g,6);
+ const bb=new THREE.Mesh(new THREE.BoxGeometry(7,3,.2),[M(DARK),M(DARK),M(DARK),M(DARK),sign('Coming soon','My voice across NCEE',7,3,'#f6f1e7','#8a7f70'),M(DARK)]);bb.position.y=6.2;bb.castShadow=true;g.add(bb);
+ scaff(g,0,-.9,7.6,1.2,7.6,5);
+ [[-3.4,2],[3.4,2],[0,2.3]].forEach(([x,z])=>{const k=sh(new THREE.Mesh(new THREE.ConeGeometry(.3,.8,8),M(0xe2582b)));k.position.set(x,.7,z);g.add(k)});
+ box(1.4,.6,1,0xa64b33,-2.6,.3,-1.9,g);box(1.4,.6,1,0xa64b33,2.6,.3,-1.9,g);
+}
+
+/* ---------- ISLAND 3: the future ---------- */
+{
+ const IX=142,IZ=0,W3=36,D3=30;
+ const c=document.createElement('canvas');c.width=c.height=256;const x3=c.getContext('2d');x3.fillStyle='#c6b59e';x3.fillRect(0,0,256,256);for(let i=0;i<900;i++){x3.fillStyle=`rgba(${rnd()<.5?'110,85,55':'240,225,200'},${.08+rnd()*.12})`;x3.fillRect(rnd()*256,rnd()*256,2+rnd()*3,2+rnd()*3)}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(6,5);
+ const sd=stoneWall('#988a76');const top3=sh(new THREE.Mesh(new THREE.BoxGeometry(W3,2.4,D3),[sd,sd,new THREE.MeshLambertMaterial({map:t}),sd,sd,sd]));top3.position.set(IX,-1.2,IZ);world.add(top3);
+ box(W3+2,1,D3+2,0x84705a,IX,-2.4,IZ,world);
+ box(W3-2,.06,3.2,0xdcd3c3,IX,0,9,world);
+ box(24,.5,3.6,0xe9dcc4,112,-.5,9,world);
+ for(let x=101;x<=123;x+=2){box(.15,1,.15,0xffffff,x,0,7.3,world);box(.15,1,.15,0xffffff,x,0,10.7,world)}
+ box(24,.12,.2,0xffffff,112,1,7.3,world);box(24,.12,.2,0xffffff,112,1,10.7,world);
+ [106,112,118].forEach(x=>cyl(.6,.7,2,0xb89d77,x,-2.5,9,world,8));
+ // bunting over the bridge entrance
+ [[124.5,7.3],[124.5,10.7]].forEach(([x,z])=>cyl(.08,.08,3.2,0xffffff,x,0,z,world,6));
+ for(let i=0;i<6;i++){const f=sh(new THREE.Mesh(new THREE.ConeGeometry(.22,.5,3),M([0xa63d26,0x1f3f99,0xf2c94c,0x2f6b3a,0xc77dff,0xe07a5f][i])));f.rotation.x=Math.PI;f.position.set(124.5,2.9,7.6+i*.6);world.add(f)}
+ window.__fnd=(p,x,z,w,d)=>{const g=new THREE.Group();g.position.set(x,0,z);p.add(g);box(w,.35,d,0xbdb7ac,0,0,0,g);
+  box(w,.6,.3,0xa9a397,0,.35,-d/2+.15,g);box(w,.6,.3,0xa9a397,0,.35,d/2-.15,g);box(.3,.6,d,0xa9a397,-w/2+.15,.35,0,g);box(.3,.6,d,0xa9a397,w/2-.15,.35,0,g);
+  for(let i=0;i<=Math.round(w/1.5);i++)for(const zz of[-d/2+.15,d/2-.15])cyl(.05,.05,1.8,0x8a4b2a,-w/2+.15+i*(w-.3)/Math.round(w/1.5),.95,zz,g,5);
+  return g};
+ [[131,-8,6,5],[153,-8,6,6],[154,3,5,5],[130,2,5,4]].forEach(([x,z,w,d])=>__fnd(world,x,z,w,d));
+ const stake=(x,z)=>{cyl(.05,.05,1.2,0xe9dcc4,x,0,z,world,5);box(.35,.22,.02,0xe2582b,x+.18,1,z,world)};
+ [[127,-13],[158,-13],[158,13],[127,13],[145,-12],[136,13]].forEach(([x,z])=>stake(x,z));
+ [[149,13],[151.4,13]].forEach(([x,z])=>{box(1.4,.6,1,0xa64b33,x,0,z,world);box(1.4,.6,1,0xa64b33,x,.6,z,world)});
+ const cr=new THREE.Group();cr.position.set(157,0,-12);world.add(cr);box(.7,13,.7,0xe3b23c,0,0,0,cr);
+ const jib=new THREE.Group();jib.position.y=13;cr.add(jib);box(11,.45,.45,0xe3b23c,3,0,0,jib);box(1.8,1,1,0x555b60,-2,-.5,0,jib);box(.05,4,.05,0x333333,7,-4,0,jib);
+ anim.push(tt=>jib.rotation.y=-2.2+Math.sin(tt*.25)*.5);
+ [[128,-14],[159,0],[133,14],[146,14]].forEach(([x,z],i)=>tree(x,z,.45,i%2?0x9bb04e:0x7fa64a));
+}
+// 3·1 Foundations for 2027
+{const g=bld('future',140,-3,7.5,1.8);g.userData.isl=3;
+ __fnd(g,0,0,10,8);
+ cyl(.12,.12,4,DARK,-2,0,4.6,g,6);cyl(.12,.12,4,DARK,2,0,4.6,g,6);
+ const s=new THREE.Mesh(new THREE.BoxGeometry(4.6,2.2,.15),[M(DARK),M(DARK),M(DARK),M(DARK),sign('2027','Foundations in place',4.6,2.2,'#1f3f99','#ffffff'),M(DARK)]);s.position.set(0,4,4.6);s.castShadow=true;g.add(s);
+ box(.1,1,.1,0x6b4f36,-1.2,.35,-1.6,g);box(.1,1,.1,0x6b4f36,1.2,.35,-1.6,g);box(.1,1,.1,0x6b4f36,-1.2,.35,-.4,g);box(.1,1,.1,0x6b4f36,1.2,.35,-.4,g);
+ box(2.8,.1,1.6,0x6b4f36,0,1.35,-1,g);const bp=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.3),new THREE.MeshLambertMaterial({color:0x3f6fb5}));bp.rotation.x=-Math.PI/2;bp.position.set(0,1.47,-1);g.add(bp);
+}
+
+/* ---------- LEA (persona) ---------- */
+const SKIN=0xc29a70,HAIR=0x15120f;
+const lea=new THREE.Group();world.add(lea);
+const body=new THREE.Group();lea.add(body);lea.scale.setScalar(1.25);
+function part(w,h,d,c,x,y,z,p){const m=sh(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c)));m.position.set(x,y,z);p.add(m);return m}
+function limb(x,y,len,w,c,foot,p){const g=new THREE.Group();g.position.set(x,y,0);p.add(g);const m=part(w,len,w,c,0,-len/2,0,g);if(foot)part(w*1.05,.14,w*1.5,foot,0,-len-.02,.08,g);return g}
+const legL=limb(-.17,1,1,.26,0x26262c,0x1a1a1a,body),legR=limb(.17,1,1,.26,0x26262c,0x1a1a1a,body);
+part(.66,.85,.38,0xf5f0e6,0,1.42,0,body);
+part(.68,.12,.4,0x2c2c32,0,1.04,0,body);
+const armL=limb(-.44,1.8,.78,.18,0xf5f0e6,0,body),armR=limb(.44,1.8,.78,.18,0xf5f0e6,0,body);
+[armL,armR].forEach(a=>part(.16,.16,.16,SKIN,0,-.86,0,a));
+part(.18,.14,.18,SKIN,0,1.9,0,body);
+const head=new THREE.Group();head.position.y=2.2;body.add(head);
+const sph=(r,c,x,y,z,p,sx=1,sy=1,sz=1,th=Math.PI)=>{const m=sh(new THREE.Mesh(new THREE.SphereGeometry(r,16,12,0,Math.PI*2,0,th),M(c)));m.position.set(x,y,z);m.scale.set(sx,sy,sz);p.add(m);return m};
+sph(.28,SKIN,0,0,0,head,1,1.1,1);
+part(.06,.07,.02,0x1a1410,-.1,.03,.27,head);part(.06,.07,.02,0x1a1410,.1,.03,.27,head);
+part(.12,.03,.02,0xa0524a,0,-.13,.265,head);
+sph(.31,HAIR,0,.04,-.07,head,1,1.08,1.02,Math.PI*.5);
+part(.56,1.3,.16,HAIR,0,-.45,-.24,head);
+part(.11,1.2,.22,HAIR,-.34,-.4,.02,head);part(.11,1.2,.22,HAIR,.34,-.4,.02,head);
+part(.5,.1,.12,HAIR,.03,.23,.2,head).rotation.z=-.18;
+// road graph for walking
+const DOOR={b7:[0,9,'z'],eacea:[-6,-11,'x6'],allianz:[-6,5,'x6'],harbour:[21,9,'z'],ai:[10,-7,'x10'],library:[10,-12,'x10'],academy:[-6,-13,'x6'],square:[10,4,'x10'],stage:[70,1,'x70'],townhall:[70,-11,'x70'],workshop2:[70,-8,'x70'],mill:[93,9,'z'],billboard:[84,9,'z'],future:[140,9,'z']};
+const XV={x6:-6,x10:10,x70:70};function route(a,b){const P=[a];if(a[2]!==b[2]){if(a[2]==='z')P.push([XV[b[2]],9]);else if(b[2]==='z')P.push([XV[a[2]],9]);else{P.push([XV[a[2]],9]);P.push([XV[b[2]],9])}}P.push(b);return P.map(q=>new THREE.Vector3(q[0],0,q[1]))}
+let leaAt=[2,9,'z'],path=[],faceTo=null;
+lea.position.set(2,0,9);lea.rotation.y=Math.PI/4;
+function goTo(d,face){faceTo=face;path=route(leaAt,d).slice(1);leaAt=d;let len=0,p=lea.position.clone();path.forEach(q=>{len+=p.distanceTo(q);p=q});lea.userData.sp=Math.max(7,len/3.5);if(reduce&&path.length){lea.position.copy(path[path.length-1]);path=[]}}
+function walkTo(id){const d=DOOR[id];if(!d)return;const g=groups[id];goTo(d,new THREE.Vector3(g.position.x,0,g.position.z))}
+window.__isl=(n,home)=>{const c=CEN[n];sun.position.set(c[0]+10,48,c[1]-38);sun.target.position.set(c[0],0,c[1]);if(home)goTo(n===3?[134,9,'z']:n===2?[70,9,'z']:[2,9,'z'],new THREE.Vector3(c[0],0,c[1]))};
+function leaStep(dt,t){
+ if(path.length){const tgt=path[0],dv=tgt.clone().sub(lea.position);dv.y=0;const dist=dv.length(),st=(lea.userData.sp||7)*dt;
+  if(dist<=st){lea.position.copy(tgt);path.shift()}else{lea.position.add(dv.multiplyScalar(st/dist))}
+  const want=Math.atan2(tgt.x-lea.position.x,tgt.z-lea.position.z);if(dist>.01)lea.rotation.y+=((want-lea.rotation.y+Math.PI*3)%(Math.PI*2)-Math.PI)*.25;
+  const sw=Math.sin(t*12)*.6;legL.rotation.x=sw;legR.rotation.x=-sw;armL.rotation.x=-sw*.8;armR.rotation.x=sw*.8;body.position.y=Math.abs(Math.cos(t*12))*.08;head.rotation.y=0;
+ }else{
+  legL.rotation.x*=.8;legR.rotation.x*=.8;armL.rotation.x*=.8;armR.rotation.x*=.8;body.position.y=Math.sin(t*2)*.02;
+  if(faceTo){const want=Math.atan2(faceTo.x-lea.position.x,faceTo.z-lea.position.z);lea.rotation.y+=((want-lea.rotation.y+Math.PI*3)%(Math.PI*2)-Math.PI)*.12}
+  if(!reduce){armR.rotation.z=Math.sin(t*1.3)>.92?-.9:armR.rotation.z*.9;head.rotation.y=Math.sin(t*.7)*.25}
+ }
+}
+/* interaction */
+const targets=[];Object.values(groups).forEach(g=>g.traverse(o=>{if(o.isMesh&&o!==g.userData.ring)targets.push(o)}));
+if(window.__acad)window.__acad.traverse(o=>{if(o.isMesh)targets.push(o)});
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2();
+function pick(e){const r=renderer.domElement.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(targets,false)[0];if(!h)return null;let o=h.object;while(o&&!o.userData.id)o=o.parent;return o}
+let down=null,hov=null;
+renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1])>6;down=null;if(moved)return;const g=pick(e);if(g)openId(g.userData.id)});
+renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const g=pick(e);hov=g?g.userData.id:null;renderer.domElement.style.cursor=g?'pointer':''});
+renderer.domElement.addEventListener('pointerleave',()=>hov=null);
+
+let hi=[];function setHi(ids){hi=ids;Object.values(labels).forEach(l=>{l.classList.toggle('hot',ids.includes(l.dataset.id));l.classList.toggle('full',ids.includes(l.dataset.id));l.classList.toggle('dim',ids.length>0&&!ids.includes(l.dataset.id))})}
+
+/* camera tween */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tw=null;
+function tween(tgt,zoom,off,oy=0){const from={t:ctl.target.clone(),z:cam.zoom,o:offX,y:offY};const d=cam.position.clone().sub(ctl.target);tw={from,tgt,zoom,off,oy,d,s:performance.now(),dur:reduce?1:900}}
+const wide=()=>W()>=700;
+function flyTo(id){const g=groups[id];const t=g.position.clone();t.y=g.userData.top.y*.35;tween(t,g.userData.zoom*(wide()?1:.75),wide()?Math.min(460,W()*.4)/2:0,wide()?0:H()*.34)}
+function flyHome(){tween(new THREE.Vector3(CEN[ISL][0],0,CEN[ISL][1]),ISL===1?1:1.4,mode==='g'&&wide()?Math.min(460,W()*.4)/2:0)}
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+
+/* loop */
+const v=new THREE.Vector3();const clock=new THREE.Clock();
+function frame(){
+ const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
+ leaStep(dt,t);
+ if(tw){let k=Math.min(1,(performance.now()-tw.s)/tw.dur);const e=ease(k);ctl.target.lerpVectors(tw.from.t,tw.tgt,e);cam.position.copy(ctl.target).add(tw.d);cam.zoom=tw.from.z+(tw.zoom-tw.from.z)*e;offX=tw.from.o+(tw.off-tw.from.o)*e;offY=tw.from.y+(tw.oy-tw.from.y)*e;applyOff();if(k>=1)tw=null}
+ ctl.update();
+ if(!reduce){anim.forEach(f=>f(t));clouds.forEach((c,i)=>{c.position.x+=.01+i*.004;if(c.position.x>70)c.position.x=-70})}
+ Object.values(groups).forEach(g=>{const r=g.userData.ring,on=hi.includes(g.userData.id)||hov===g.userData.id;r.material.opacity+=((on?.85:0)-r.material.opacity)*.15;r.scale.setScalar(1+(on&&!reduce?Math.sin(t*3)*.04:0));labels[g.userData.id].classList.toggle('peek',hov===g.userData.id)});
+ const w=W(),h=H();
+ const pos=[];for(const id in groups){if((groups[id].userData.isl||1)!==ISL){labels[id].style.display='none';continue}labels[id].style.display='';v.copy(groups[id].userData.top).project(cam);const l=labels[id];l._w=l.offsetWidth;l._h=l.offsetHeight;pos.push({l,x:(v.x+1)/2*w,y:(1-v.y)/2*h-8})}
+ pos.sort((a,b)=>a.y-b.y);const placed=[];
+ for(const p of pos){let moved=true,n=0;while(moved&&n++<6){moved=false;for(const q of placed){if(Math.abs(p.x-q.x)<(p.l._w+q.l._w)/2+4&&p.y>q.y-p.l._h-4&&p.y-p.l._h<q.y+4){p.y=q.y+p.l._h+6;moved=true}}}placed.push(p);p.l.style.transform=`translate(${p.x}px,${p.y}px) translate(-50%,-100%)`}
+ renderer.render(scene,cam);requestAnimationFrame(frame);
+}
+size();$('loading').remove();frame();
+})();
+</script>
+</body>
+</html>
